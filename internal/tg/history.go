@@ -73,6 +73,14 @@ func getInputPeerFromName(ctx context.Context, api *tg.Client, name string) (tg.
 	isCustom := strings.Contains(name, "[") && strings.Contains(name, "]")
 
 	switch {
+	case strings.HasPrefix(name, "usr") && isCustom:
+		var userPeer tg.InputPeerUser
+		_, err := fmt.Sscanf(name, "usr[%d:%d]", &userPeer.UserID, &userPeer.AccessHash)
+		if err != nil {
+			return nil, errors.Wrapf(err, "scan user peer(%q)", name)
+		}
+
+		return &userPeer, nil
 	case strings.HasPrefix(name, "chn") && isCustom:
 		var channelPeer tg.InputPeerChannel
 		_, err := fmt.Sscanf(name, "chn[%d:%d]", &channelPeer.ChannelID, &channelPeer.AccessHash)
