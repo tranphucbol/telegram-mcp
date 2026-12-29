@@ -107,6 +107,11 @@ func serve(ctx context.Context, cmd *cli.Command) error {
 		return fmt.Errorf("register dialogs tool: %w", err)
 	}
 
+	err = server.RegisterTool("tg_send_file", "Upload a local file and send it to dialog immediately (not a draft)", client.SendFile)
+	if err != nil {
+		return fmt.Errorf("register send file tool: %w", err)
+	}
+
 	err = server.RegisterTool("tg_read", "Mark dialog messages as read", client.ReadHistory)
 	if err != nil {
 		return fmt.Errorf("register read tool: %w", err)

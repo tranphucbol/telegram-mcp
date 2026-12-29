@@ -46,6 +46,7 @@ The Model Context Protocol (MCP) is a system that lets AI apps, like Claude Desk
 - [x] Mark dialog as read (`tool: tg_read`)
 - [x] Retrieve messages from specific dialog (`tool: tg_dialog`)
 - [x] Send draft messages to any dialog (`tool: tg_send`)
+- [x] Send a local file to any dialog, immediately (`tool: tg_send_file`)
 
 ### Prompt examples
 
