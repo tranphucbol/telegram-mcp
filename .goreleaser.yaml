@@ -13,7 +13,9 @@ builds:
     main: .
     binary: telegram-mcp
     ldflags:
-      - -s -w
+      - -s -w -X main.version={{ .Version }}
+    flags:
+      - -trimpath
 
 archives:
   - name_template: >-
@@ -35,22 +37,12 @@ changelog:
       - typo
       - readme
     include:
-      - "^feat:"
+      - "^feat"
+      - "^fix"
 
 checksum:
   name_template: '{{ .ProjectName }}_{{ .Version }}_checksums.txt'
   algorithm: sha256
 
-brews:
-  - name: telegram-mcp
-    homepage: "https://github.com/chaindead/telegram-mcp"
-    description: "Telegram MCP server for AI assistants"
-    license: "MIT"
-    repository:
-      owner: chaindead
-      name: homebrew-tap
-    install: |
-      bin.install "telegram-mcp"
-    test: |
-      system "#{bin}/telegram-mcp", "--version"
-    
+release:
+  prerelease: auto

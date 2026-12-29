@@ -73,3 +73,5 @@ bin/
 log.txt
 mcp.log
 dist/
+npm-out/
+tarballs/

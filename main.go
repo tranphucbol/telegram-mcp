@@ -14,6 +14,9 @@ const (
 	dir = ".telegram-mcp"
 )
 
+// version is set at release time by GoReleaser.
+var version = "dev"
+
 func main() {
 	zerolog.TimeFieldFormat = zerolog.TimeFormatUnix
 	log.Logger = log.Output(zerolog.ConsoleWriter{Out: os.Stderr})
@@ -38,8 +41,9 @@ func main() {
 	sesionPath := filepath.Join(configDir, "session.json")
 
 	app := &cli.Command{
-		Name:  "telegram-mcp",
-		Usage: "Telegram MCP server",
+		Name:    "telegram-mcp",
+		Usage:   "Telegram MCP server",
+		Version: version,
 		Flags: []cli.Flag{
 			&cli.IntFlag{
 				Name:     "app-id",

@@ -1,9 +1,10 @@
 [![](https://badge.mcpx.dev?type=server 'MCP Server')](https://github.com/punkpeye/awesome-mcp-servers?tab=readme-ov-file#communication)
-[![](https://img.shields.io/badge/OS_Agnostic-Works_Everywhere-purple)](https://github.com/chaindead/telegram-mcp?tab=readme-ov-file#installation)
+[![](https://img.shields.io/badge/OS_Agnostic-Works_Everywhere-purple)](https://github.com/tranphucbol/telegram-mcp?tab=readme-ov-file#installation)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Visitors](https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fgithub.com%2Fchaindead%2Ftelegram-mcp&label=Visitors&labelColor=%23d9e3f0&countColor=%23697689&style=flat&labelStyle=none)](https://visitorbadge.io/status?path=https%3A%2F%2Fgithub.com%2Fchaindead%2Ftelegram-mcp)
 
 # Telegram MCP server
+
+A maintained fork of [chaindead/telegram-mcp](https://github.com/chaindead/telegram-mcp), which adds sending files (`tg_send_file`) and dialogs with users who have no username.
 
 The server is a bridge between the Telegram API and the AI assistants and is based on the [Model Context Protocol](https://modelcontextprotocol.io).
 
@@ -20,7 +21,6 @@ The server is a bridge between the Telegram API and the AI assistants and is bas
     - [Organization](#organization)
     - [Communication](#communication)
 - [Installation](#installation)
-  - [Homebrew](#homebrew)
   - [NPX](#npx)
   - [From Releases](#from-releases)
     - [MacOS](#macos)
@@ -31,7 +31,6 @@ The server is a bridge between the Telegram API and the AI assistants and is bas
   - [Authorization](#authorization)
   - [Client Configuration](#client-configuration)
   - [JSON Schema Version](#json-schema-version)
-- [Star History](#star-history)
 
 ## What is MCP?
 
@@ -70,31 +69,19 @@ Here are some example prompts you can use with AI assistants:
 
 ## Installation
 
-### Homebrew
-
-You can install a binary release on macOS/Linux using brew:
-
-```bash
-# Install
-brew install chaindead/tap/telegram-mcp
-
-# Update
-brew upgrade chaindead/tap/telegram-mcp
-```
-
 ### NPX
 
 You can run the latest version directly using npx (supports macOS, Linux, and Windows):
 
 ```bash
-npx -y @chaindead/telegram-mcp
+npx -y @tranphucbol/telegram-mcp
 ```
 
 When using NPX, modify the standard commands and configuration as follows:
 
 - [Authentication command](#authorization) becomes:
 ```bash
-npx -y @chaindead/telegram-mcp auth ...
+npx -y @tranphucbol/telegram-mcp auth ...
 ```
 
 - [Claude MCP server configuration](#client-configuration) becomes:
@@ -103,7 +90,7 @@ npx -y @chaindead/telegram-mcp auth ...
   "mcpServers": {
     "telegram": {
       "command": "npx",
-      "args": ["-y", "@chaindead/telegram-mcp"],
+      "args": ["-y", "@tranphucbol/telegram-mcp"],
       "env": {
         "TG_APP_ID": "<your-api-id>",
         "TG_API_HASH": "<your-api-hash>"
@@ -127,10 +114,10 @@ First, download the archive for your architecture:
 
 ```bash
 # For Intel Mac (x86_64)
-curl -L -o telegram-mcp.tar.gz https://github.com/chaindead/telegram-mcp/releases/latest/download/telegram-mcp_Darwin_x86_64.tar.gz
+curl -L -o telegram-mcp.tar.gz https://github.com/tranphucbol/telegram-mcp/releases/latest/download/telegram-mcp_Darwin_x86_64.tar.gz
 
 # For Apple Silicon (M1/M2)
-curl -L -o telegram-mcp.tar.gz https://github.com/chaindead/telegram-mcp/releases/latest/download/telegram-mcp_Darwin_arm64.tar.gz
+curl -L -o telegram-mcp.tar.gz https://github.com/tranphucbol/telegram-mcp/releases/latest/download/telegram-mcp_Darwin_arm64.tar.gz
 ```
 
 Then install the binary:
@@ -156,10 +143,10 @@ First, download the archive for your architecture:
 
 ```bash
 # For x86_64 (64-bit)
-curl -L -o telegram-mcp.tar.gz https://github.com/chaindead/telegram-mcp/releases/latest/download/telegram-mcp_Linux_x86_64.tar.gz
+curl -L -o telegram-mcp.tar.gz https://github.com/tranphucbol/telegram-mcp/releases/latest/download/telegram-mcp_Linux_x86_64.tar.gz
 
 # For ARM64
-curl -L -o telegram-mcp.tar.gz https://github.com/chaindead/telegram-mcp/releases/latest/download/telegram-mcp_Linux_arm64.tar.gz
+curl -L -o telegram-mcp.tar.gz https://github.com/tranphucbol/telegram-mcp/releases/latest/download/telegram-mcp_Linux_arm64.tar.gz
 ```
 
 Then install the binary:
@@ -182,8 +169,8 @@ rm telegram-mcp.tar.gz
 
 #### Windows
 1. Download the latest release for your architecture:
-   - [Windows x64](https://github.com/chaindead/telegram-mcp/releases/latest/download/telegram-mcp_Windows_x86_64.zip)
-   - [Windows ARM64](https://github.com/chaindead/telegram-mcp/releases/latest/download/telegram-mcp_Windows_arm64.zip)
+   - [Windows x64](https://github.com/tranphucbol/telegram-mcp/releases/latest/download/telegram-mcp_Windows_x86_64.zip)
+   - [Windows ARM64](https://github.com/tranphucbol/telegram-mcp/releases/latest/download/telegram-mcp_Windows_arm64.zip)
 2. Extract the `.zip` file
 3. Add the extracted directory to your PATH or move `telegram-mcp.exe` to a directory in your PATH
 </details>
@@ -192,10 +179,11 @@ rm telegram-mcp.tar.gz
 
 Requirements:
 - Go 1.24 or later
-- GOBIN in PATH
 
 ```bash
-go install github.com/chaindead/telegram-mcp@latest
+git clone https://github.com/tranphucbol/telegram-mcp.git
+cd telegram-mcp
+go build -o bin/telegram-mcp .
 ```
 
 ## Configuration
@@ -274,13 +262,3 @@ Common values:
 |---------|-----|
 | Draft-07 (recommended for VS Code) | `https://json-schema.org/draft-07/schema#` |
 | Draft 2020-12 (default) | `https://json-schema.org/draft/2020-12/schema` |
-
-## Star History
-
-<a href="https://www.star-history.com/#chaindead/telegram-mcp&Date">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=chaindead/telegram-mcp&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=chaindead/telegram-mcp&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=chaindead/telegram-mcp&type=Date" />
- </picture>
-</a>
